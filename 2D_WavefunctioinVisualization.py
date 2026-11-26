@@ -38,14 +38,15 @@ m = 0.0665 * (9.1093837139e-31)
 nm = 1e-9
 
 # Number of modes
-K = 20
+K = 30
 
 # Strucutre parameters:
-Vattr = -0.5	# Potential in insertion, eV
-h = 3.5			# Insertion width, nm
-H = 5.0			# Waveguide width, nm
+Vattr = -0.1	# Potential in insertion, eV
+h = 4.0			# Insertion width, nm
+H = 8.0			# Waveguide width, nm
+H0 = 10.0		# Insertion region waveguide width, nm
 V0 = 1.0		# Potential outside waveguide, eV
-Delta = 5.0		# Distance to infinite walls
+Delta = 10.0		# Distance to infinite walls
 
 ################## TRANSVERSE PROBLEM ##################
 # Number of transverse states calculated
@@ -60,13 +61,15 @@ dx_max = 0.01 * H          # max element length (can be reduced further)
 n1 = max(1, int(np.ceil(Delta / dx_max)))
 n2 = max(1, int(np.ceil(h / dx_max)))
 n3 = max(1, int(np.ceil((H - h) / dx_max)))
-n4 = max(1, int(np.ceil(Delta / dx_max)))
+n4 = max(1, int(np.ceil((H0 - H) / dx_max)))
+n5 = max(1, int(np.ceil(Delta / dx_max)))
 
 x1 = np.linspace(-Delta, 0, n1 + 1)
 x2 = np.linspace(0, h, n2 + 1)[1:]
 x3 = np.linspace(h, H, n3 + 1)[1:]
-x4 = np.linspace(H, H + Delta, n4 + 1)[1:]
-nodes = np.concatenate([x1, x2, x3, x4])
+x4 = np.linspace(H, H0, n4 + 1)[1:]
+x5 = np.linspace(H0, H0 + Delta, n5 + 1)[1:]
+nodes = np.concatenate([x1, x2, x3, x4, x5])
 
 mesh = MeshLine(nodes)
 
@@ -95,7 +98,7 @@ def make_potential_form(V_func):
 def Vres_func(x):
 	return np.where(x <= 0, V0,
 					np.where(x <= h, Vattr,
-							 np.where(x <= H, 0.0, V0)))
+							 np.where(x <= H0, 0.0, V0)))
 
 # Waveguide transverse potential
 def Vwav_func(x):
@@ -136,7 +139,7 @@ def normalize(Mmat, evecs):
 
 # Check cache
 cache_file = 'BICvisTransverseModesCache.npy'
-params = (Vattr, h, H, V0, Delta, nstates)
+params = (Vattr, h, H, H0, V0, Delta, nstates)
 cache = {}
 if os.path.exists(cache_file):
 	# allow_pickle=True is required because the file contains a dict
@@ -270,7 +273,7 @@ def S_matrix(ENERGY, i, x0):
 	return S
 
 # Structural parameters, nm
-Nr = 5	# Number of resonators
+Nr = 1	# Number of resonators
 N = 2 * Nr	# Number of borders
 
 # L = 1.001349800463
@@ -288,25 +291,35 @@ N = 2 * Nr	# Number of borders
 # D4 = 14.998794060639 + 0.522
 # E = 0.466724 # 0.429789649743
 
-L = 1.001349800463
-D1 = 1
-D2 = 3
-D3 = 12.008639875948 - 0.2194
-D4 = 0.363029671073
-E = 0.4377364 # 0.429789649743
+# L = 1.001349800463
+# D1 = 1
+# D2 = 3
+# D3 = 12.008639875948 - 0.2194
+# D4 = 0.363029671073
+# E = 0.4377364 # 0.429789649743
 
-Dvect = np.array([D1, D2, D3, D4])
+L = 11.4046
+E = 0.1642922 
+
+# Dvect = np.array([D1, D2, D3, D4])
+# x0 = np.array([
+# 0,
+# L,
+# L + D1,
+# 2 * L + D1,
+# 2 * L + D1 + D2,
+# 3 * L + D1 + D2,
+# 3 * L + D1 + D2 + D3,
+# 4 * L + D1 + D2 + D3,
+# 4 * L + D1 + D2 + D3 + D4,
+# 5 * L + D1 + D2 + D3 + D4
+# ])
+
+Dvect = np.array([])
+
 x0 = np.array([
 0,
 L,
-L + D1,
-2 * L + D1,
-2 * L + D1 + D2,
-3 * L + D1 + D2,
-3 * L + D1 + D2 + D3,
-4 * L + D1 + D2 + D3,
-4 * L + D1 + D2 + D3 + D4,
-5 * L + D1 + D2 + D3 + D4
 ])
 
 # Longitudinal Wavefunction component (Transmission probllem)
@@ -346,6 +359,7 @@ ABext = np.vstack((a0, AB, bN))
 
 nx = 1501
 ny = 201
+# x = np.linspace(-7 * Delta, Nr * L + np.sum(Dvect) + 7 * Delta, nx)
 x = np.linspace(-7 * Delta, Nr * L + np.sum(Dvect) + 7 * Delta, nx)
 y = np.linspace(-Delta, H+Delta, ny)
 x_mesh, y_mesh = np.meshgrid(x, y)
@@ -382,7 +396,12 @@ mesh = ax3.pcolormesh(x_mesh, y_mesh, Wavefunction, cmap='bwr', norm=norm, shadi
 # mesh = ax3.pcolormesh(x_mesh, y_mesh, Wavefunction, cmap='inferno', norm=norm, shading='auto')
 cbar = plt.colorbar(mesh)
 cbar.set_label('Wavefunction Amplitude', fontsize=12)
-ax3.plot([x[0], x[-1]], [H, H], 'k-', linewidth=2)
+# ax3.plot([x[0], x[-1]], [H, H], 'k-', linewidth=2)
+ax3.plot([x[0], 0], [H, H], 'k-', linewidth=2)
+ax3.plot([0, 0], [H, H0], 'k-', linewidth=2)
+ax3.plot([0, L], [H0, H0], 'k-', linewidth=2)
+ax3.plot([L, L], [H0, H], 'k-', linewidth=2)
+ax3.plot([L, x[-1]], [H, H], 'k-', linewidth=2)
 ax3.plot([x[0], x[-1]], [0, 0], 'k-', linewidth=2)
 for i in range(0, Nr):
 	ax3.plot([x0[2 * i], x0[2 * i]], [0, h], 'k-', linewidth=2)
