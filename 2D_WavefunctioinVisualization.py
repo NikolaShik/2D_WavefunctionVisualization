@@ -15,6 +15,8 @@ import multiprocessing
 import mpmath as mp
 import matplotlib.colors as colors
 from tqdm import tqdm
+from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.colors import TwoSlopeNorm
 
 # Setting logger, handler and format
 logger = logging.getLogger("BICvisual_log")
@@ -298,8 +300,8 @@ N = 2 * Nr	# Number of borders
 # D4 = 0.363029671073
 # E = 0.4377364 # 0.429789649743
 
-L = 11.315
-E = 0.155295 
+L = 11.315 + 0*6e-3
+E = 0.155295 + 0*1e-4
 
 # Dvect = np.array([D1, D2, D3, D4])
 # x0 = np.array([
@@ -391,21 +393,37 @@ Wavefunction = np.array(Wavefunction_flat).reshape(x_mesh.shape)
 
 fig3, ax3 = plt.subplots(figsize=(10, 6))
 norm = colors.TwoSlopeNorm(vmin=-np.max(np.abs(Wavefunction_flat)), vcenter=0, vmax=np.max(np.abs(Wavefunction_flat)))
+cmap = LinearSegmentedColormap.from_list('blue_black_red', ['blue', 'black', 'red'])
+norm = TwoSlopeNorm(vcenter=0, vmin=Wavefunction.min(), vmax=Wavefunction.max())
+# mesh = ax3.pcolormesh(x_mesh, y_mesh, Wavefunction, cmap=cmap, norm=norm, shading='auto')
 mesh = ax3.pcolormesh(x_mesh, y_mesh, Wavefunction, cmap='bwr', norm=norm, shading='auto')
 # norm = colors.TwoSlopeNorm(vmin=0, vcenter=0.5*np.max(np.abs(Wavefunction_flat)), vmax=np.max(np.abs(Wavefunction_flat)))
 # mesh = ax3.pcolormesh(x_mesh, y_mesh, Wavefunction, cmap='inferno', norm=norm, shading='auto')
 cbar = plt.colorbar(mesh)
 cbar.set_label('Wavefunction Amplitude', fontsize=12)
 # ax3.plot([x[0], x[-1]], [H, H], 'k-', linewidth=2)
+
 ax3.plot([x[0], 0], [H, H], 'k-', linewidth=2)
 ax3.plot([0, 0], [H, H0], 'k-', linewidth=2)
 ax3.plot([0, L], [H0, H0], 'k-', linewidth=2)
 ax3.plot([L, L], [H0, H], 'k-', linewidth=2)
 ax3.plot([L, x[-1]], [H, H], 'k-', linewidth=2)
 ax3.plot([x[0], x[-1]], [0, 0], 'k-', linewidth=2)
+
+# ax3.plot([x[0], 0], [H, H], 'w-', linewidth=2)
+# ax3.plot([0, 0], [H, H0], 'w-', linewidth=2)
+# ax3.plot([0, L], [H0, H0], 'w-', linewidth=2)
+# ax3.plot([L, L], [H0, H], 'w-', linewidth=2)
+# ax3.plot([L, x[-1]], [H, H], 'w-', linewidth=2)
+# ax3.plot([x[0], x[-1]], [0, 0], 'w-', linewidth=2)
+
 for i in range(0, Nr):
 	ax3.plot([x0[2 * i], x0[2 * i]], [0, h], 'k-', linewidth=2)
 	ax3.plot([x0[2 * i + 1], x0[2 * i + 1]], [0, h], 'k-', linewidth=2)
 	ax3.plot([x0[2 * i], x0[2 * i + 1]], [h, h], 'k-', linewidth=2)
+
+	# ax3.plot([x0[2 * i], x0[2 * i]], [0, h], 'w-', linewidth=2)
+	# ax3.plot([x0[2 * i + 1], x0[2 * i + 1]], [0, h], 'w-', linewidth=2)
+	# ax3.plot([x0[2 * i], x0[2 * i + 1]], [h, h], 'w-', linewidth=2)
 
 plt.show()
