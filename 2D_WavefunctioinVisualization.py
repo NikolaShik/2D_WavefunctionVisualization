@@ -40,7 +40,7 @@ m = 0.0665 * (9.1093837139e-31)
 nm = 1e-9
 
 # Number of modes
-K = 10
+K = 30
 
 # Strucutre parameters:
 Vattr = 0	# Potential in insertion, eV
@@ -48,7 +48,7 @@ h = 4.0			# Insertion width, nm
 H = 5.0			# Waveguide width, nm
 H0 = 7.0		# Insertion region waveguide width, nm
 V0 = 1.0		# Potential outside waveguide, eV
-Delta = 2.5		# Distance to infinite walls
+Delta = 10		# Distance to infinite walls
 
 ################## TRANSVERSE PROBLEM ##################
 # Number of transverse states calculated
@@ -303,16 +303,30 @@ N = 2 * Nr	# Number of borders
 # L = 11.315 + 0*6e-3
 # E = 0.155295 + 0*1e-4
 
-L = 11.3567
-E = 0.360594
-D1 = 8.02
+# L = 11.3567
+# E = 0.360594
+# D1 = 8.02
 
 # L = 11.386860
 # E = 0.360455485
 # D1 = 8.02
 
-# L = 11.594776
-# E = 0.359785650
+# L = 10.089
+# E = 0.367134
+# D1 = 8.02
+
+L = 12.36673
+eStart = 0.330205;
+eFinish = 0.332862;
+pStart = 12.4;
+pFinish = 11.79;
+kkk = (eFinish - eStart)/(pFinish - pStart);
+dE = kkk * (L - pStart)
+E = 0.3302466363 - dE
+D1 = 8.02
+
+# L = 11.877861
+# E = 0.332377457
 # D1 = 8.02
 
 # Dvect = np.array([D1, D2, D3, D4])
