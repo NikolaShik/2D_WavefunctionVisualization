@@ -42,6 +42,14 @@ nm = 1e-9
 # Number of modes
 K = 30
 
+# # Strucutre parameters:
+# Vattr = -0.1	# Potential in insertion, eV
+# h = 4.0			# Insertion width, nm
+# H = 8.0			# Waveguide width, nm
+# H0 = 10.0		# Insertion region waveguide width, nm
+# V0 = 1.0		# Potential outside waveguide, eV
+# Delta = 10		# Distance to infinite walls
+
 # Strucutre parameters:
 Vattr = 0	# Potential in insertion, eV
 h = 4.0			# Insertion width, nm
@@ -300,8 +308,8 @@ N = 2 * Nr	# Number of borders
 # D4 = 0.363029671073
 # E = 0.4377364 # 0.429789649743
 
-# L = 11.315 + 0*6e-3
-# E = 0.155295 + 0*1e-4
+# L = 11.315 + 1*6e-3
+# E = 0.155295 + 1*1e-4
 
 # L = 11.3567
 # E = 0.360594
@@ -315,19 +323,23 @@ N = 2 * Nr	# Number of borders
 # E = 0.367134
 # D1 = 8.02
 
-L = 12.36673
-eStart = 0.330205;
-eFinish = 0.332862;
-pStart = 12.4;
-pFinish = 11.79;
-kkk = (eFinish - eStart)/(pFinish - pStart);
-dE = kkk * (L - pStart)
-E = 0.3302466363 - dE
-D1 = 8.02
+# L = 12.36673 + 5e-3
+# eStart = 0.330205;
+# eFinish = 0.332862;
+# pStart = 12.4;
+# pFinish = 11.79;
+# kkk = (eFinish - eStart)/(pFinish - pStart);
+# dE = kkk * (L - pStart)
+# E = 0.3302466363 - dE - 1.1e-4
+# D1 = 8.02
 
 # L = 11.877861
 # E = 0.332377457
 # D1 = 8.02
+
+L = 12.239092
+E = 0.33093002
+D1 = 8.02
 
 # Dvect = np.array([D1, D2, D3, D4])
 # x0 = np.array([
@@ -341,6 +353,13 @@ D1 = 8.02
 # 4 * L + D1 + D2 + D3,
 # 4 * L + D1 + D2 + D3 + D4,
 # 5 * L + D1 + D2 + D3 + D4
+# ])
+
+# Dvect = np.array([])
+
+# x0 = np.array([
+# 0,
+# L
 # ])
 
 Dvect = np.array([D1])
@@ -360,7 +379,7 @@ a0 = np.zeros((K, 1), dtype=np.complex128)
 a0[0, 0] = 1
 bN = np.zeros((K, 1), dtype=np.complex128)
 # Right incidence
-bN[0, 0] = 1
+bN[0, 0] = 0
 
 S0 = S_matrix(E, 0, x0)
 SNm1 = S_matrix(E, N - 1, x0)
@@ -390,7 +409,6 @@ ABext = np.vstack((a0, AB, bN))
 nx = 1501
 ny = 201
 x = np.linspace(-7 * Delta, Nr * L + np.sum(Dvect) + 7 * Delta, nx)
-# x = np.linspace(-7 * Delta, Nr * L + np.sum(Dvect) + 7 * Delta, nx)
 y = np.linspace(-Delta, H+Delta, ny)
 x_mesh, y_mesh = np.meshgrid(x, y)
 
