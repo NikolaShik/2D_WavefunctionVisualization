@@ -283,7 +283,7 @@ def S_matrix(ENERGY, i, x0):
 	return S
 
 # Structural parameters, nm
-Nr = 2	# Number of resonators
+Nr = 3	# Number of resonators
 N = 2 * Nr	# Number of borders
 
 # L = 1.001349800463
@@ -317,9 +317,9 @@ N = 2 * Nr	# Number of borders
 # E = 0.332377457 + 0.9e-5
 # D1 = 8.02
 
-L = 12.386 - 1e-3
-E = 0.33026439 - 4e-5
-D1 = 14
+# L = 12.386 - 1e-3
+# E = 0.33026439 - 4e-5
+# D1 = 14
 
 # 2 Resonators (TWIN BIC antisymmetric)
 # L = 12.239092
@@ -339,6 +339,23 @@ D1 = 14
 # L = 4
 # E = 0.411011 - 7e-4
 # D1 = 9.316 - 9e-3
+
+# 3 Resonators (FP BIC low L)
+# L = 0.2
+# E = 0.505347805
+# D1 = 2.68463
+
+# L = 0.2
+# E = 0.505458918
+# D1 = 5.1685
+
+# L = 0.2
+# E = 0.505621086
+# D1 = 10.6166
+
+L = 0.2
+E = 0.505663628
+D1 = 12.91686
 
 # Dvect = np.array([D1, D2, D3, D4])
 # x0 = np.array([
@@ -361,13 +378,24 @@ D1 = 14
 # L
 # ])
 
-Dvect = np.array([D1])
+# Dvect = np.array([D1])
+
+# x0 = np.array([
+# 0,
+# L,
+# L + D1,
+# 2 * L + D1
+# ])
+
+Dvect = np.array([D1, D1])
 
 x0 = np.array([
 0,
 L,
 L + D1,
-2 * L + D1
+2 * L + D1,
+2 * L + 2 * D1,
+3 * L + 2 * D1
 ])
 
 # Longitudinal Wavefunction component (Transmission probllem)
@@ -407,7 +435,7 @@ ABext = np.vstack((a0, AB, bN))
 
 nx = 1501
 ny = 201
-x = np.linspace(-4 * Delta, Nr * L + np.sum(Dvect) + 4 * Delta, nx)
+x = np.linspace(-7 * Delta, Nr * L + np.sum(Dvect) + 7 * Delta, nx)
 y = np.linspace(-Delta, H+Delta, ny)
 x_mesh, y_mesh = np.meshgrid(x, y)
 
