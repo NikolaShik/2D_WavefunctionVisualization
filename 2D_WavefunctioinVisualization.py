@@ -313,14 +313,22 @@ N = 2 * Nr	# Number of borders
 # E = 0.155295 + 1*1e-4
 
 # 2 Resonators (TWIN BIC symmetric)
-# L = 11.877861
-# E = 0.332377457
+# L = 11.877861 - 6e-4
+# E = 0.332377457 + 0.9e-5
 # D1 = 8.02
+
+L = 12.386 - 1e-3
+E = 0.33026439 - 4e-5
+D1 = 14
 
 # 2 Resonators (TWIN BIC antisymmetric)
 # L = 12.239092
 # E = 0.33093002
 # D1 = 8.02
+
+# L = 12.386 - 15e-3
+# E = 0.33024418 + 12e-5
+# D1 = 14
 
 # 2 Resonators (FP BIC antisymmetric)
 # L = 4
@@ -328,9 +336,9 @@ N = 2 * Nr	# Number of borders
 # D1 = 13.83 - 5e-3
 
 # 2 Resonators (FP BIC symmetric)
-L = 4
-E = 0.411011 - 7e-4
-D1 = 9.316 - 9e-3
+# L = 4
+# E = 0.411011 - 7e-4
+# D1 = 9.316 - 9e-3
 
 # Dvect = np.array([D1, D2, D3, D4])
 # x0 = np.array([
@@ -370,7 +378,7 @@ a0 = np.zeros((K, 1), dtype=np.complex128)
 a0[0, 0] = 1
 bN = np.zeros((K, 1), dtype=np.complex128)
 # Right incidence
-bN[0, 0] = 0
+bN[0, 0] = 1
 
 S0 = S_matrix(E, 0, x0)
 SNm1 = S_matrix(E, N - 1, x0)
@@ -399,7 +407,7 @@ ABext = np.vstack((a0, AB, bN))
 
 nx = 1501
 ny = 201
-x = np.linspace(-7 * Delta, Nr * L + np.sum(Dvect) + 7 * Delta, nx)
+x = np.linspace(-4 * Delta, Nr * L + np.sum(Dvect) + 4 * Delta, nx)
 y = np.linspace(-Delta, H+Delta, ny)
 x_mesh, y_mesh = np.meshgrid(x, y)
 
@@ -440,12 +448,9 @@ cbar = plt.colorbar(mesh)
 cbar.set_label('Wavefunction Amplitude', fontsize=12)
 # ax3.plot([x[0], x[-1]], [H, H], 'k-', linewidth=2)
 
-ax3.plot([x[0], 0], [H, H], 'k-', linewidth=2)
-ax3.plot([0, 0], [H, H0], 'k-', linewidth=2)
-ax3.plot([0, L], [H0, H0], 'k-', linewidth=2)
-ax3.plot([L, L], [H0, H], 'k-', linewidth=2)
-ax3.plot([L, x[-1]], [H, H], 'k-', linewidth=2)
 ax3.plot([x[0], x[-1]], [0, 0], 'k-', linewidth=2)
+ax3.plot([x[0], x0[0]], [H, H], 'k-', linewidth=2)
+ax3.plot([x0[-1], x[-1]], [H, H], 'k-', linewidth=2)
 
 # ax3.plot([x[0], 0], [H, H], 'w-', linewidth=2)
 # ax3.plot([0, 0], [H, H0], 'w-', linewidth=2)
@@ -455,9 +460,16 @@ ax3.plot([x[0], x[-1]], [0, 0], 'k-', linewidth=2)
 # ax3.plot([x[0], x[-1]], [0, 0], 'w-', linewidth=2)
 
 for i in range(0, Nr):
-	ax3.plot([x0[2 * i], x0[2 * i]], [0, h], 'k-', linewidth=2)
-	ax3.plot([x0[2 * i + 1], x0[2 * i + 1]], [0, h], 'k-', linewidth=2)
-	ax3.plot([x0[2 * i], x0[2 * i + 1]], [h, h], 'k-', linewidth=2)
+	ax3.plot([x0[2 * i], x0[2 * i]], [H, H0], 'k-', linewidth=2)
+	ax3.plot([x0[2 * i], x0[2 * i + 1]], [H0, H0], 'k-', linewidth=2)
+	ax3.plot([x0[2 * i + 1], x0[2 * i + 1]], [H0, H], 'k-', linewidth=2)
+	
+	if i < (Nr - 1):
+		ax3.plot([x0[2 * i + 1], x0[2 * (i + 1)]], [H, H], 'k-', linewidth=2)
+
+	# ax3.plot([x0[2 * i], x0[2 * i]], [0, h], 'k-', linewidth=2)
+	# ax3.plot([x0[2 * i + 1], x0[2 * i + 1]], [0, h], 'k-', linewidth=2)
+	# ax3.plot([x0[2 * i], x0[2 * i + 1]], [h, h], 'k-', linewidth=2)
 
 	# ax3.plot([x0[2 * i], x0[2 * i]], [0, h], 'w-', linewidth=2)
 	# ax3.plot([x0[2 * i + 1], x0[2 * i + 1]], [0, h], 'w-', linewidth=2)
