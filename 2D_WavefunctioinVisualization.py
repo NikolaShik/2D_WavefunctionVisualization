@@ -308,38 +308,29 @@ N = 2 * Nr	# Number of borders
 # D4 = 0.363029671073
 # E = 0.4377364 # 0.429789649743
 
+# 1 Resonator
 # L = 11.315 + 1*6e-3
 # E = 0.155295 + 1*1e-4
 
-# L = 11.3567
-# E = 0.360594
-# D1 = 8.02
-
-# L = 11.386860
-# E = 0.360455485
-# D1 = 8.02
-
-# L = 10.089
-# E = 0.367134
-# D1 = 8.02
-
-# L = 12.36673 + 5e-3
-# eStart = 0.330205;
-# eFinish = 0.332862;
-# pStart = 12.4;
-# pFinish = 11.79;
-# kkk = (eFinish - eStart)/(pFinish - pStart);
-# dE = kkk * (L - pStart)
-# E = 0.3302466363 - dE - 1.1e-4
-# D1 = 8.02
-
+# 2 Resonators (TWIN BIC symmetric)
 # L = 11.877861
 # E = 0.332377457
 # D1 = 8.02
 
-L = 12.239092
-E = 0.33093002
-D1 = 8.02
+# 2 Resonators (TWIN BIC antisymmetric)
+# L = 12.239092
+# E = 0.33093002
+# D1 = 8.02
+
+# 2 Resonators (FP BIC antisymmetric)
+# L = 4
+# E = 0.411884 - 9e-4
+# D1 = 13.83 - 5e-3
+
+# 2 Resonators (FP BIC symmetric)
+L = 4
+E = 0.411011 - 7e-4
+D1 = 9.316 - 9e-3
 
 # Dvect = np.array([D1, D2, D3, D4])
 # x0 = np.array([
